@@ -45,7 +45,7 @@ export default function Header({ apiKey, selectedModel, onOpenApiKeyModal, onSel
                 <button className="settings-btn" onClick={onOpenApiKeyModal}>
                     <i className="fas fa-cog"></i>
                     <span>Settings</span>
-                    <span className="api-key-warning" style={{ color: 'red' }}>Lấy API quy để sử dụng app</span>
+                    {!apiKey && <span className="api-key-warning">Lấy API key để sử dụng app</span>}
                 </button>
                 {apiKey && (
                     <div className="api-status connected">
