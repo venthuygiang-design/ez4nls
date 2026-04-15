@@ -25,7 +25,7 @@ function App() {
   const [currentResult, setCurrentResult] = useState<Instruction | null>(null);
   const [refreshTrigger, setRefreshTrigger] = useState(0);
 
-  // API Key & Model state (giữ lại cho các tính năng khác như hoàn thiện ý tưởng)
+  // API Key & Model state
   const [apiKey, setApiKey] = useState('');
   const [selectedModel, setSelectedModel] = useState(AI_MODELS[0]);
   const [showApiKeyModal, setShowApiKeyModal] = useState(false);
@@ -38,7 +38,6 @@ function App() {
     if (savedApiKey) {
       setApiKey(savedApiKey);
     }
-    // Không hiện modal API key khi khởi động nữa vì flow mới không cần API key
 
     if (savedModel && AI_MODELS.includes(savedModel)) {
       setSelectedModel(savedModel);
@@ -55,21 +54,24 @@ function App() {
     localStorage.setItem(LOCAL_STORAGE_MODEL, model);
   };
 
+  const handleLogout = () => {
+    localStorage.removeItem('isLoggedIn');
+    setIsLoggedIn(false);
+  };
+
   // Handler mới cho việc tạo prompt lệnh
   const handleGeneratePrompt = (result: PromptResult) => {
     setIsLoading(true);
 
-    // Simulate processing
     setTimeout(() => {
       const newInstruction: NewInstruction = {
-        user_idea: result.promptCommand.split('\n')[3] || 'Ý tưởng ứng dụng', // Lấy mô tả ý tưởng
+        user_idea: result.promptCommand.split('\n')[3] || 'Ý tưởng ứng dụng',
         category: result.category,
         title: result.title,
         generated_instruction: result.promptCommand,
-        html_template: '' // Không cần HTML template nữa
+        html_template: ''
       };
 
-      // Lưu vào localStorage
       const savedInstruction = saveInstruction(newInstruction);
 
       setCurrentResult(savedInstruction);
@@ -107,6 +109,7 @@ function App() {
         selectedModel={selectedModel}
         onOpenApiKeyModal={() => setShowApiKeyModal(true)}
         onSelectModel={handleSelectModel}
+        onLogout={handleLogout}
       />
 
       <ApiKeyModal
@@ -131,8 +134,6 @@ function App() {
           </div>
         )}
 
-
-
         {currentResult && (
           <ResultDisplay
             title={currentResult.title}
@@ -150,9 +151,9 @@ function App() {
 
       <footer className="app-footer">
         <p>
-          Made with ❤️ | Powered by AI |{' '}
+          Made with ❤️ by EZ Giáo Án | Powered by{' '}
           <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer">
-            Google AI Studio
+            Google Gemini AI
           </a>
         </p>
       </footer>

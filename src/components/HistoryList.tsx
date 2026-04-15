@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Clock, Trash2, Eye } from 'lucide-react';
-import { getInstructions, deleteInstruction, type Instruction } from '../lib/storage';
+import { getInstructions, deleteInstruction, clearAllInstructions, type Instruction } from '../lib/storage';
 
 interface HistoryListProps {
   onSelectInstruction: (instruction: Instruction) => void;
@@ -41,6 +41,16 @@ export default function HistoryList({ onSelectInstruction, refreshTrigger }: His
     }
   };
 
+  const handleClearAll = () => {
+    if (!confirm('Bạn có chắc muốn xóa TẤT CẢ lịch sử? Hành động này không thể hoàn tác!')) return;
+    try {
+      clearAllInstructions();
+      setInstructions([]);
+    } catch (error) {
+      console.error('Error clearing all instructions:', error);
+    }
+  };
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     const now = new Date();
@@ -71,8 +81,14 @@ export default function HistoryList({ onSelectInstruction, refreshTrigger }: His
   if (loading) {
     return (
       <div className="history-list">
-        <h3>📚 Lịch sử gần đây</h3>
-        <div className="loading">Đang tải...</div>
+        <h3><i className="fas fa-history"></i> Lịch sử gần đây</h3>
+        <div className="loading">
+          <div className="skeleton-loader">
+            <div className="skeleton-item"></div>
+            <div className="skeleton-item"></div>
+            <div className="skeleton-item"></div>
+          </div>
+        </div>
       </div>
     );
   }
@@ -80,8 +96,9 @@ export default function HistoryList({ onSelectInstruction, refreshTrigger }: His
   if (instructions.length === 0) {
     return (
       <div className="history-list">
-        <h3>📚 Lịch sử gần đây</h3>
+        <h3><i className="fas fa-history"></i> Lịch sử gần đây</h3>
         <div className="empty-state">
+          <i className="fas fa-inbox" style={{ fontSize: '48px', opacity: 0.3 }}></i>
           <p>Chưa có instruction nào được tạo</p>
           <small>Lịch sử sẽ được lưu tự động khi bạn tạo System Instruction</small>
         </div>
@@ -91,7 +108,13 @@ export default function HistoryList({ onSelectInstruction, refreshTrigger }: His
 
   return (
     <div className="history-list">
-      <h3>📚 Lịch sử gần đây ({instructions.length})</h3>
+      <div className="history-list-header">
+        <h3><i className="fas fa-history"></i> Lịch sử gần đây ({instructions.length})</h3>
+        <button className="clear-all-btn" onClick={handleClearAll} title="Xóa tất cả lịch sử">
+          <Trash2 size={14} />
+          Xóa tất cả
+        </button>
+      </div>
       <div className="history-items">
         {instructions.map((instruction) => (
           <div

@@ -17,12 +17,12 @@ interface GenerationProgress {
 
 type ProgressCallback = (progress: GenerationProgress) => void;
 
-// Danh sách models với thứ tự fallback
+// Danh sách models với thứ tự fallback (Cập nhật 04/2026)
 const AI_MODELS = [
-    'gemini-2.5-flash',
-    'gemini-3-flash-preview',
-    'gemini-2.5-flash-lite',
-    'gemini-2.5-pro',
+    'gemini-2.5-flash',              // Stable, giá tốt, ổn định
+    'gemini-3-flash-preview',        // Frontier-class preview
+    'gemini-3.1-flash-lite-preview', // NEW - Nhanh nhất, rẻ nhất
+    'gemini-2.5-pro',                // Stable, deep reasoning
 ];
 
 // ==========================================
@@ -321,7 +321,7 @@ function getTechStack(category: string, features: { explicit: string[]; implicit
 
     if (allFeatures.includes('công thức') || allFeatures.includes('toán') || category === 'Education') {
         libraries.push(`<!-- MathJax - Công thức toán học -->
-<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>`);
     }
 
@@ -928,7 +928,7 @@ function selectCDNLibraries(idea: string, category: string): string {
     if (lowerIdea.includes('toán') || lowerIdea.includes('lý') || lowerIdea.includes('hóa') ||
         lowerIdea.includes('math') || lowerIdea.includes('công thức') || category === 'Education') {
         libraries.push(`<!-- MathJax 3 - Công thức Toán học -->
-<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>`);
     }
 
@@ -1476,11 +1476,12 @@ function generateAIInstructions(): string {
     return `## XVIII. QUY TẮC PHÁT TRIỂN & VẬN HÀNH
 
 ### 1. Cấu hình Model AI & Cơ chế Fallback
-- **Model mặc định**: \`gemini-3-flash-preview\`
+- **Model mặc định**: \`gemini-2.5-flash\` (Stable, ổn định)
 - **Model dự phòng**: Tự động chuyển đổi nếu model hiện tại gặp lỗi/quá tải:
-  1. \`gemini-3-flash-preview\`
-  2. \`gemini-3-pro-preview\`
-  3. \`gemini-2.5-flash\`
+  1. \`gemini-2.5-flash\` (Stable - Default)
+  2. \`gemini-3-flash-preview\` (Frontier-class)
+  3. \`gemini-3.1-flash-lite-preview\` (Nhanh, rẻ)
+  4. \`gemini-2.5-pro\` (Deep reasoning)
 - **Cơ chế Retry**:
   - Nếu gặp lỗi API, hệ thống **tự động** thử lại với model tiếp theo trong danh sách.
   - Giữ nguyên kết quả các bước trước đó, chỉ retry bước đang lỗi.
@@ -1490,7 +1491,7 @@ function generateAIInstructions(): string {
 - Lưu vào \`localStorage\` của trình duyệt.
 - **Giao diện API Key:**
   - Hiển thị danh sách chọn Model AI (dạng thẻ/Cards).
-  - Thứ tự: \`gemini-3-flash-preview\` (Default), \`gemini-3-pro-preview\`, \`gemini-2.5-flash\`.
+  - Thứ tự: \`gemini-2.5-flash\` (Default), \`gemini-3-flash-preview\`, \`gemini-3.1-flash-lite-preview\`, \`gemini-2.5-pro\`.
   - Nút **Settings (API Key)** kèm dòng chữ màu đỏ "Lấy API key để sử dụng app" luôn hiển thị trên Header.
   - Khi chưa có key, hiển thị Modal bắt buộc nhập.
   - Hướng dẫn người dùng vào https://aistudio.google.com/api-keys để lấy key.

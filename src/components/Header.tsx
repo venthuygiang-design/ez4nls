@@ -3,22 +3,23 @@ interface HeaderProps {
     selectedModel: string;
     onOpenApiKeyModal: () => void;
     onSelectModel: (model: string) => void;
+    onLogout: () => void;
 }
 
 const AI_MODELS = [
-    { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash', description: 'Mặc định, nhanh', isDefault: true },
-    { id: 'gemini-3-flash-preview', name: 'Gemini 3 Flash', description: 'Mạnh mẽ, chính xác', isDefault: false },
-    { id: 'gemini-2.5-flash-lite', name: 'Gemini 2.5 Lite', description: 'Dự phòng nhẹ', isDefault: false },
-    { id: 'gemini-2.5-pro', name: 'Gemini 2.5 Pro', description: 'Pro (Trả phí)', isDefault: false }
+    { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash', description: 'Mặc định, ổn định', isDefault: true },
+    { id: 'gemini-3-flash-preview', name: 'Gemini 3 Flash', description: 'Frontier-class, mạnh mẽ', isDefault: false },
+    { id: 'gemini-3.1-flash-lite-preview', name: 'Gemini 3.1 Lite', description: 'Nhanh nhất, rẻ nhất', isDefault: false },
+    { id: 'gemini-2.5-pro', name: 'Gemini 2.5 Pro', description: 'Deep reasoning', isDefault: false }
 ];
 
-export default function Header({ apiKey, selectedModel, onOpenApiKeyModal, onSelectModel }: HeaderProps) {
+export default function Header({ apiKey, selectedModel, onOpenApiKeyModal, onSelectModel, onLogout }: HeaderProps) {
     return (
         <header className="app-header">
             <div className="header-left">
                 <div className="logo">
-                    <i className="fas fa-robot"></i>
-                    <h1>AI System Instruction Generator</h1>
+                    <i className="fas fa-wand-magic-sparkles"></i>
+                    <h1>EZ Giáo Án</h1>
                 </div>
             </div>
 
@@ -43,8 +44,8 @@ export default function Header({ apiKey, selectedModel, onOpenApiKeyModal, onSel
 
             <div className="header-right">
                 <button className="settings-btn" onClick={onOpenApiKeyModal}>
-                    <i className="fas fa-cog"></i>
-                    <span>Settings</span>
+                    <i className="fas fa-key"></i>
+                    <span>Nhập API Key</span>
                     {!apiKey && <span className="api-key-warning">Lấy API key để sử dụng app</span>}
                 </button>
                 {apiKey && (
@@ -53,8 +54,12 @@ export default function Header({ apiKey, selectedModel, onOpenApiKeyModal, onSel
                         <span>API Connected</span>
                     </div>
                 )}
+                <span className="version-badge">v2.0</span>
+                <button className="logout-btn" onClick={onLogout} title="Đăng xuất">
+                    <i className="fas fa-sign-out-alt"></i>
+                    <span>Đăng xuất</span>
+                </button>
             </div>
         </header>
     );
 }
-

@@ -56,6 +56,8 @@ export default function ResultDisplay({
     return colors[cat] || colors.Other;
   };
 
+  const hasHtmlTemplate = htmlTemplate && htmlTemplate.trim().length > 0;
+
   return (
     <div className="result-display">
       <div className="result-header">
@@ -67,30 +69,47 @@ export default function ResultDisplay({
           >
             {category}
           </span>
+          {/* Nút copy nhanh */}
+          <button
+            className="quick-copy-btn"
+            onClick={() => handleCopy(systemInstruction, 'instruction')}
+            title="Copy toàn bộ System Instruction"
+          >
+            {copiedInstruction ? (
+              <><Check size={16} /> Đã copy!</>
+            ) : (
+              <><Copy size={16} /> Copy nhanh</>
+            )}
+          </button>
         </div>
       </div>
 
-      <div className="tabs">
-        <button
-          className={`tab ${activeTab === 'instruction' ? 'active' : ''}`}
-          onClick={() => setActiveTab('instruction')}
-        >
-          <Code className="icon" />
-          System Instruction
-        </button>
-        <button
-          className={`tab ${activeTab === 'html' ? 'active' : ''}`}
-          onClick={() => setActiveTab('html')}
-        >
-          <Code className="icon" />
-          HTML Template
-        </button>
-      </div>
+      {/* Chỉ hiển thị tabs nếu có HTML template */}
+      {hasHtmlTemplate && (
+        <div className="tabs">
+          <button
+            className={`tab ${activeTab === 'instruction' ? 'active' : ''}`}
+            onClick={() => setActiveTab('instruction')}
+          >
+            <Code className="icon" />
+            System Instruction
+          </button>
+          <button
+            className={`tab ${activeTab === 'html' ? 'active' : ''}`}
+            onClick={() => setActiveTab('html')}
+          >
+            <Code className="icon" />
+            HTML Template
+          </button>
+        </div>
+      )}
 
-      {activeTab === 'instruction' && (
+      {(activeTab === 'instruction' || !hasHtmlTemplate) && (
         <div className="code-section">
           <div className="code-header">
-            <span className="code-label">System Instruction</span>
+            <span className="code-label">
+              <i className="fas fa-terminal"></i> System Instruction
+            </span>
             <div className="code-actions">
               <button
                 className="icon-btn"
@@ -118,7 +137,7 @@ export default function ResultDisplay({
         </div>
       )}
 
-      {activeTab === 'html' && (
+      {activeTab === 'html' && hasHtmlTemplate && (
         <div className="code-section">
           <div className="code-header">
             <span className="code-label">HTML Template</span>
